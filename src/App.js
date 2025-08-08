@@ -1,23 +1,44 @@
-import logo from './logo.svg';
+
 import './App.css';
+import NavBar from './components/NavBar';
+import Home from './Pages/Home';
+import About from './Pages/About';
+import Contact from './Pages/Contact'
+import { useRef } from 'react';
+import Project from './Pages/Project';
 
 function App() {
+  const projectRef = useRef(null)
+  const homeref = useRef(null)
+  const aboutRef = useRef(null)
+  const contactRef = useRef(null)
+  const scrollSection = (ref) => {
+    ref.current.scrollIntoView({ behavior: "smooth" })
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <NavBar
+        onHomeClick={() => scrollSection(homeref)}
+        onAboutClick={() => scrollSection(aboutRef)}
+        onContactClick={() => scrollSection(contactRef)} 
+        onProjectClick={() => scrollSection(projectRef)}
+      />
+      <div ref={homeref}>
+
+        <Home />
+      </div>
+      <div ref={projectRef} >
+
+        <Project/>
+      </div>
+      <div ref={aboutRef} >
+
+        <About />
+      </div>
+      <div ref={contactRef} >
+
+        <Contact />
+      </div>
     </div>
   );
 }
